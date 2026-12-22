@@ -1,0 +1,9 @@
+httpx
+google-play-scraper
+pycryptodome
+protobuf-decoder
+protobuf
+requests
+aiohttp
+urllib3
+Flask==3.1.2

@@ -1,0 +1,1330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b14">
+<title>RISHU • Craftland Control</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{
+color-scheme:dark;
+--bg:#080b14;
+--panel:#101725;
+--panel2:#0c1320;
+--line:#202d40;
+--muted:#8795aa;
+--text:#edf4ff;
+--cyan:#53e4ef;
+--blue:#7b8cff;
+--green:#58e0a1;
+--red:#ff7185;
+--gold:#ffc66d
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:radial-gradient(ellipse at 12% 0%,#15243b 0,transparent 38%),radial-gradient(ellipse at 100% 10%,#182044 0,transparent 30%),var(--bg);
+color:var(--text);
+font-family:Manrope,system-ui,sans-serif;
+min-height:100vh
+}
+
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+
+.shell{width:min(1180px,94%);margin:auto;padding:26px 0 48px}
+
+.top{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:16px;
+margin-bottom:26px
+}
+
+.brand{display:flex;align-items:center;gap:13px}
+
+.logo{
+width:46px;height:46px;
+border-radius:15px;
+background:linear-gradient(135deg,var(--cyan),var(--blue));
+display:grid;place-items:center;
+color:#06111c;font-weight:900;font-size:19px;
+box-shadow:0 8px 30px #53e4ef35
+}
+
+.brand h1{font-size:17px;letter-spacing:.13em;margin:0}
+.brand p{font-size:11px;color:var(--muted);margin:3px 0 0;letter-spacing:.12em}
+
+.top-right{display:flex;align-items:center;gap:10px}
+
+.pill{
+border:1px solid var(--line);
+background:#101827;
+padding:8px 12px;
+border-radius:30px;
+color:var(--muted);
+font:11px 'DM Mono',monospace
+}
+
+.dot{
+display:inline-block;width:7px;height:7px;
+border-radius:50%;background:var(--green);
+margin-right:7px;box-shadow:0 0 12px var(--green)
+}
+
+h2{font-size:clamp(24px,4vw,34px);margin:0 0 8px;letter-spacing:-.04em}
+.sub{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+
+.panel{
+background:linear-gradient(145deg,#121c2b,#0d1421);
+border:1px solid var(--line);
+border-radius:21px;
+padding:22px;
+box-shadow:0 18px 55px #0003
+}
+
+.auth-wrap{max-width:440px;margin:7vh auto}
+
+.auth-tabs{
+display:flex;background:#080f1b;
+padding:4px;border-radius:12px;margin:22px 0
+}
+
+.auth-tabs button{
+flex:1;background:transparent;border:0;
+color:var(--muted);padding:11px;
+border-radius:9px;font-weight:700
+}
+
+.auth-tabs button.active{background:#1a2a3d;color:var(--cyan)}
+
+.field{display:block;margin:15px 0}
+
+.field span{
+display:block;color:#aab8cb;
+font-size:11px;font-weight:800;
+letter-spacing:.1em;text-transform:uppercase;
+margin-bottom:8px
+}
+
+.field input,.field textarea{
+width:100%;border:1px solid var(--line);
+background:#080f1a;color:var(--text);
+border-radius:12px;padding:13px 14px;
+outline:none;transition:.2s
+}
+
+.field input:focus,.field textarea:focus{
+border-color:var(--cyan);
+box-shadow:0 0 0 3px #53e4ef14
+}
+
+.field textarea{
+min-height:160px;resize:vertical;
+font:12px/1.6 'DM Mono',monospace
+}
+
+.btn{
+border:0;border-radius:12px;
+padding:12px 17px;font-weight:800;
+transition:.2s
+}
+
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+.primary{
+background:linear-gradient(100deg,var(--cyan),#8c9aff);
+color:#07111c;box-shadow:0 8px 25px #53e4ef20
+}
+
+.primary:hover{transform:translateY(-1px);filter:brightness(1.08)}
+
+.secondary{
+background:#1a2738;color:#dceaff;
+border:1px solid #2a3b51
+}
+
+.danger{
+background:#351925;color:#ff9bab;
+border:1px solid #633044
+}
+
+.wide{width:100%}
+.hidden{display:none!important}
+
+.hero{
+display:flex;justify-content:space-between;
+align-items:flex-end;gap:18px;margin:28px 0 22px
+}
+
+.hero-tag{
+font:11px 'DM Mono',monospace;
+color:var(--cyan);letter-spacing:.14em;
+margin-bottom:10px
+}
+
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+
+.stats{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:13px;margin-bottom:15px
+}
+
+.stat{
+padding:18px;border:1px solid var(--line);
+border-radius:17px;background:#101827b8
+}
+
+.stat small{
+display:block;color:var(--muted);
+font-size:11px;font-weight:800;
+letter-spacing:.1em;text-transform:uppercase
+}
+
+.stat strong{
+display:block;font:700 30px 'DM Mono',monospace;
+margin-top:12px
+}
+
+.stat:nth-child(1) strong{color:var(--cyan)}
+.stat:nth-child(2) strong{color:var(--green)}
+.stat:nth-child(3) strong{color:var(--gold)}
+.stat:nth-child(4) strong{color:var(--blue)}
+
+.grid{
+display:grid;grid-template-columns:1.05fr .95fr;
+gap:15px
+}
+
+.section-head{
+display:flex;justify-content:space-between;
+align-items:center;margin-bottom:15px
+}
+
+.section-head h3{font-size:14px;margin:0}
+.hint{color:var(--muted);font-size:11px}
+
+.form-row{
+display:grid;grid-template-columns:1fr 1fr;gap:12px
+}
+
+.upload{
+border:1px dashed #34465d;
+background:#0a1220;border-radius:12px;
+padding:13px;color:var(--muted);
+font-size:12px;width:100%
+}
+
+.upload input{max-width:100%;margin-top:8px}
+
+.status{
+font:11px 'DM Mono',monospace;
+color:var(--muted);margin-top:13px;min-height:16px
+}
+
+.status.error{color:var(--red)}
+.status.ok{color:var(--green)}
+
+.logbox{
+height:310px;overflow:auto;
+background:#070c14;border:1px solid #1b293b;
+border-radius:13px;padding:13px;
+font:11px/1.8 'DM Mono',monospace;
+color:#a9bdd3;white-space:pre-wrap;
+overflow-wrap:anywhere
+}
+
+.logline{padding:2px 0;border-bottom:1px solid #ffffff08}
+.logline:last-child{border:0}
+
+.account-list{
+display:grid;gap:8px;
+max-height:260px;overflow:auto
+}
+
+.account{
+display:flex;justify-content:space-between;
+gap:12px;padding:10px 12px;
+background:#0a1220;border:1px solid #1b293b;
+border-radius:10px;font-size:12px
+}
+
+.account b{font-weight:700}
+.account span{color:var(--muted);font:10px 'DM Mono',monospace}
+
+.footer{
+text-align:center;color:#536278;
+font:10px 'DM Mono',monospace;
+margin-top:25px;letter-spacing:.1em
+}
+
+.toast{
+position:fixed;bottom:20px;left:50%;
+transform:translate(-50%,20px);
+opacity:0;pointer-events:none;
+background:#17263a;border:1px solid #30445d;
+border-radius:12px;padding:12px 17px;
+font-size:12px;transition:.25s;z-index:5
+}
+
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:800px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.grid{grid-template-columns:1fr}
+.hero{align-items:flex-start;flex-direction:column}
+.top{align-items:flex-start}
+.top-right{flex-wrap:wrap;justify-content:flex-end}
+}
+
+@media(max-width:440px){
+.shell{width:92%;padding-top:18px}
+.panel{padding:17px}
+.form-row{grid-template-columns:1fr}
+.brand h1{font-size:14px}
+.pill{font-size:10px}
+.stat{padding:14px}
+.stat strong{font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="shell">
+
+<header class="top">
+<div class="brand">
+<div class="logo">R</div>
+<div>
+<h1>RISHU <span style="color:var(--cyan)">CRAFTLAND</span></h1>
+<p>BULK CONTROL CENTER</p>
+</div>
+</div>
+
+<div class="top-right">
+<span class="pill">
+<i class="dot"></i>
+<span id="connection">API READY</span>
+</span>
+<button class="btn secondary hidden" id="logoutBtn">Logout</button>
+</div>
+</header>
+
+<section id="authView" class="auth-wrap panel">
+
+<div class="hero-tag">SECURE ACCESS / 01</div>
+<h2>Welcome back.</h2>
+<p class="sub">Sign in to your private Craftland control panel.</p>
+
+<div class="auth-tabs">
+<button id="loginTab" class="active" type="button">Login</button>
+<button id="registerTab" type="button">Create account</button>
+</div>
+
+<form id="authForm">
+
+<label class="field">
+<span>Username</span>
+<input id="username" autocomplete="username"
+minlength="3" maxlength="32"
+placeholder="Enter username" required>
+</label>
+
+<label class="field">
+<span>Password</span>
+<input id="password" type="password"
+autocomplete="current-password"
+placeholder="Enter password" required>
+</label>
+
+<button class="btn primary wide" id="authSubmit">
+Login to dashboard ↗
+</button>
+
+</form>
+
+<div class="status" id="authStatus"></div>
+
+<p class="hint">
+Your account is managed by this backend. Use a strong, unique password.
+</p>
+
+</section>
+
+
+<main id="dashboard" class="hidden">
+
+<div class="hero">
+
+<div>
+<div class="hero-tag">CONTROL ROOM / LIVE MONITOR</div>
+<h2>Craftland dashboard</h2>
+<p class="sub">Manage your account list and monitor runner activity in real time.</p>
+</div>
+
+<div class="actions">
+<span class="pill" id="runState">● IDLE</span>
+</div>
+
+</div>
+
+
+<section class="stats">
+
+<div class="stat">
+<small>Attempts</small>
+<strong id="attempts">0</strong>
+</div>
+
+<div class="stat">
+<small>Joined</small>
+<strong id="joined">0</strong>
+</div>
+
+<div class="stat">
+<small>Currently playing</small>
+<strong id="playing">0</strong>
+</div>
+
+<div class="stat">
+<small>Finished</small>
+<strong id="finished">0</strong>
+</div>
+
+</section>
+
+
+<div class="grid">
+
+<section class="panel">
+
+<div class="section-head">
+<h3>Runner configuration</h3>
+<span class="hint">01 / SETUP</span>
+</div>
+
+<label class="field">
+<span>Craftland map code</span>
+<input id="mapCode"
+placeholder="#FREEFIRExxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+</label>
+
+<label class="field">
+<span>Accounts JSON</span>
+<textarea id="accountsJson"
+spellcheck="false"
+placeholder='[
+  {"uid":"123456789","password":"your-password","name":"Account 1"}
+]'></textarea>
+</label>
+
+<div class="form-row">
+
+<label class="field">
+<span>Import JSON file</span>
+<input class="upload" type="file"
+id="jsonFile" accept=".json,application/json">
+</label>
+
+<div class="field">
+<span>Account count</span>
+<input id="accountCount"
+value="0 accounts loaded" readonly>
+</div>
+
+</div>
+
+<div class="actions">
+<button class="btn primary" id="startBtn">▶ Start runner</button>
+<button class="btn danger" id="stopBtn" disabled>■ Stop runner</button>
+<button class="btn secondary" id="clearBtn">Clear screen</button>
+</div>
+
+<div class="status" id="runnerStatus">
+Waiting for configuration.
+</div>
+
+</section>
+
+
+<section class="panel">
+
+<div class="section-head">
+<h3>Live activity</h3>
+<span class="hint">02 / STREAM</span>
+</div>
+
+<div class="logbox" id="logs">
+<div class="logline">[system] Dashboard initialized.</div>
+<div class="logline">[system] Waiting for runner output...</div>
+</div>
+
+<div class="actions" style="margin-top:12px">
+<button class="btn secondary" id="refreshBtn">Refresh status</button>
+<span class="hint" id="uptime">Uptime: 00:00:00</span>
+</div>
+
+</section>
+
+
+<section class="panel" style="grid-column:1/-1">
+
+<div class="section-head">
+<h3>Per-account performance</h3>
+<span class="hint">03 / ACCOUNT STATS</span>
+</div>
+
+<div id="accountStats" class="account-list">
+<div class="hint">No account activity yet.</div>
+</div>
+
+</section>
+
+</div>
+</main>
+
+<div class="footer">RISHU CRAFTLAND • CONTROL CENTER</div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+let authMode = "login";
+let pollTimer = null;
+let saveTimer = null;
+let since = 0;
+let isRunning = false;
+let isRestoring = false;
+let isSaving = false;
+
+
+// ============================================================
+// API
+// ============================================================
+
+const api = async (path, options={}) => {
+
+    const response = await fetch(path, {
+        credentials:"same-origin",
+        ...options,
+        headers:{
+            "Content-Type":"application/json",
+            ...(options.headers || {})
+        }
+    });
+
+    const data = await response.json().catch(
+        () => ({error:"Invalid server response"})
+    );
+
+    if (!response.ok) {
+        throw new Error(
+            data.error || `Request failed (${response.status})`
+        );
+    }
+
+    return data;
+};
+
+
+// ============================================================
+// UI HELPERS
+// ============================================================
+
+function toast(message) {
+
+    const el = $("toast");
+
+    el.textContent = message;
+    el.classList.add("show");
+
+    setTimeout(
+        () => el.classList.remove("show"),
+        2600
+    );
+}
+
+
+function setStatus(id, message, type="") {
+
+    const el = $(id);
+
+    el.textContent = message;
+    el.className = "status " + type;
+}
+
+
+function setAuthMode(mode) {
+
+    authMode = mode;
+
+    $("loginTab").classList.toggle(
+        "active", mode==="login"
+    );
+
+    $("registerTab").classList.toggle(
+        "active", mode==="register"
+    );
+
+    $("authSubmit").textContent =
+        mode==="login"
+        ? "Login to dashboard ↗"
+        : "Create account ↗";
+
+    $("password").autocomplete =
+        mode==="login"
+        ? "current-password"
+        : "new-password";
+
+    setStatus("authStatus", "");
+}
+
+
+$("loginTab").onclick = () => setAuthMode("login");
+$("registerTab").onclick = () => setAuthMode("register");
+
+
+// ============================================================
+// AUTHENTICATION
+// ============================================================
+
+$("authForm").onsubmit = async e => {
+
+    e.preventDefault();
+
+    $("authSubmit").disabled = true;
+
+    setStatus("authStatus", "Connecting...");
+
+    try {
+
+        const d = await api("/"+authMode, {
+            method:"POST",
+            body:JSON.stringify({
+                username:$("username").value.trim(),
+                password:$("password").value
+            })
+        });
+
+        await showDashboard(d.username);
+
+    } catch(e) {
+
+        setStatus(
+            "authStatus",
+            e.message,
+            "error"
+        );
+
+    } finally {
+
+        $("authSubmit").disabled = false;
+    }
+};
+
+
+// ============================================================
+// RESTORE SAVED VPS CONFIGURATION
+// ============================================================
+
+async function loadSavedConfig() {
+
+    isRestoring = true;
+
+    try {
+
+        const d = await api("/api/accounts");
+
+        $("mapCode").value = d.map_code || "";
+
+        if (d.uploaded && Array.isArray(d.accounts)) {
+
+            $("accountsJson").value =
+                JSON.stringify(d.accounts, null, 2);
+
+            $("accountCount").value =
+                d.count + " accounts loaded";
+
+            setStatus(
+                "runnerStatus",
+                "Saved VPS configuration restored.",
+                "ok"
+            );
+
+        } else {
+
+            $("accountsJson").value = "";
+
+            $("accountCount").value =
+                "0 accounts loaded";
+
+            setStatus(
+                "runnerStatus",
+                "Upload your accounts JSON."
+            );
+        }
+
+    } catch(e) {
+
+        setStatus(
+            "runnerStatus",
+            "Configuration restore failed: " + e.message,
+            "error"
+        );
+
+    } finally {
+
+        isRestoring = false;
+    }
+}
+
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+
+async function showDashboard(username) {
+
+    $("authView").classList.add("hidden");
+
+    $("dashboard").classList.remove("hidden");
+
+    $("logoutBtn").classList.remove("hidden");
+
+    $("connection").textContent = "CONNECTED";
+
+    await loadSavedConfig();
+
+    toast("Welcome, " + username);
+
+    startPolling();
+}
+
+
+async function checkSession() {
+
+    try {
+
+        const d = await api("/api/me");
+
+        await showDashboard(d.username);
+
+    } catch(e) {
+
+        $("connection").textContent = "API READY";
+    }
+}
+
+
+// ============================================================
+// LOGOUT
+// ============================================================
+
+$("logoutBtn").onclick = async () => {
+
+    try {
+
+        await api("/logout", {
+            method:"POST"
+        });
+
+        stopPolling();
+
+        $("dashboard").classList.add("hidden");
+
+        $("authView").classList.remove("hidden");
+
+        $("logoutBtn").classList.add("hidden");
+
+        $("connection").textContent = "API READY";
+
+        toast("Logged out");
+
+    } catch(e) {
+
+        toast(e.message);
+    }
+};
+
+
+// ============================================================
+// ACCOUNT VALIDATION
+// ============================================================
+
+function parseAccounts() {
+
+    const raw = $("accountsJson").value.trim();
+
+    if (!raw) {
+        throw Error("Upload accounts JSON first.");
+    }
+
+    const data = JSON.parse(raw);
+
+    if (!Array.isArray(data)) {
+        throw Error("JSON must be an array.");
+    }
+
+    const valid = data.filter(a =>
+        a &&
+        typeof a === "object" &&
+        (a.uid || a.user || a.id) &&
+        (a.password || a.pass || a.pw)
+    );
+
+    if (!valid.length) {
+        throw Error("No valid accounts found.");
+    }
+
+    $("accountCount").value =
+        valid.length + " valid accounts";
+
+    return valid;
+}
+
+
+// ============================================================
+// SAVE CONFIGURATION TO VPS
+// ============================================================
+
+async function saveConfiguration() {
+
+    if (
+        isRestoring ||
+        isSaving ||
+        $("dashboard").classList.contains("hidden")
+    ) {
+        return;
+    }
+
+    const map_code = $("mapCode").value.trim();
+
+    let accounts = null;
+
+    if ($("accountsJson").value.trim()) {
+
+        try {
+
+            accounts = parseAccounts();
+
+        } catch(e) {
+
+            return;
+        }
+    }
+
+    if (accounts === null && !map_code) {
+        return;
+    }
+
+    isSaving = true;
+
+    try {
+
+        const payload = {
+            map_code
+        };
+
+        if (accounts !== null) {
+            payload.accounts = accounts;
+        }
+
+        const d = await api("/api/config", {
+            method:"POST",
+            body:JSON.stringify(payload)
+        });
+
+        if (d.count !== undefined) {
+            $("accountCount").value =
+                d.count + " accounts loaded";
+        }
+
+        setStatus(
+            "runnerStatus",
+            "Configuration saved on VPS.",
+            "ok"
+        );
+
+    } catch(e) {
+
+        setStatus(
+            "runnerStatus",
+            "Save failed: " + e.message,
+            "error"
+        );
+
+    } finally {
+
+        isSaving = false;
+    }
+}
+
+
+function scheduleSave() {
+
+    if (isRestoring) return;
+
+    clearTimeout(saveTimer);
+
+    saveTimer = setTimeout(
+        saveConfiguration,
+        900
+    );
+}
+
+
+// ============================================================
+// MAP CODE
+// ============================================================
+
+$("mapCode").addEventListener(
+    "input",
+    scheduleSave
+);
+
+$("mapCode").addEventListener(
+    "blur",
+    saveConfiguration
+);
+
+
+// ============================================================
+// ACCOUNT JSON INPUT
+// ============================================================
+
+$("accountsJson").addEventListener("input", () => {
+
+    try {
+
+        parseAccounts();
+
+        setStatus(
+            "runnerStatus",
+            "Account JSON looks valid.",
+            "ok"
+        );
+
+    } catch(e) {
+
+        $("accountCount").value = "Not validated";
+
+        setStatus(
+            "runnerStatus",
+            e.message
+        );
+    }
+
+    scheduleSave();
+});
+
+
+// ============================================================
+// IMPORT JSON FILE
+// ============================================================
+
+$("jsonFile").onchange = async e => {
+
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    try {
+
+        $("accountsJson").value =
+            await file.text();
+
+        const accounts = parseAccounts();
+
+        const d = await api("/api/config", {
+            method:"POST",
+            body:JSON.stringify({
+                accounts,
+                map_code:$("mapCode").value.trim()
+            })
+        });
+
+        $("accountCount").value =
+            d.count + " accounts loaded";
+
+        toast("Accounts saved on VPS");
+
+        setStatus(
+            "runnerStatus",
+            "Account JSON permanently saved.",
+            "ok"
+        );
+
+    } catch(e) {
+
+        setStatus(
+            "runnerStatus",
+            e.message,
+            "error"
+        );
+    }
+};
+
+
+// ============================================================
+// CLEAR SCREEN ONLY
+// ============================================================
+
+$("clearBtn").onclick = () => {
+
+    if (!confirm(
+        "Clear dashboard fields? Saved VPS data will remain."
+    )) {
+        return;
+    }
+
+    clearTimeout(saveTimer);
+
+    $("accountsJson").value = "";
+    $("mapCode").value = "";
+    $("jsonFile").value = "";
+
+    $("accountCount").value =
+        "0 accounts loaded";
+
+    setStatus(
+        "runnerStatus",
+        "Screen cleared. VPS saved data was not deleted."
+    );
+};
+
+
+// ============================================================
+// START RUNNER
+// ============================================================
+
+$("startBtn").onclick = async () => {
+
+    try {
+
+        const accounts = parseAccounts();
+
+        const map_code = $("mapCode").value.trim();
+
+        if (!map_code) {
+            throw Error("Enter the Craftland map code.");
+        }
+
+        $("startBtn").disabled = true;
+
+        setStatus(
+            "runnerStatus",
+            "Saving configuration..."
+        );
+
+        await api("/api/config", {
+            method:"POST",
+            body:JSON.stringify({
+                accounts,
+                map_code
+            })
+        });
+
+        setStatus(
+            "runnerStatus",
+            "Starting runner..."
+        );
+
+        const d = await api("/api/start", {
+            method:"POST",
+            body:JSON.stringify({
+                map_code
+            })
+        });
+
+        since = 0;
+
+        setStatus(
+            "runnerStatus",
+            `Runner started with ${d.count} accounts.`,
+            "ok"
+        );
+
+        toast("Runner started");
+
+        await refreshStatus();
+
+    } catch(e) {
+
+        setStatus(
+            "runnerStatus",
+            e.message,
+            "error"
+        );
+
+    } finally {
+
+        $("startBtn").disabled = isRunning;
+    }
+};
+
+
+// ============================================================
+// STOP RUNNER
+// ============================================================
+
+$("stopBtn").onclick = async () => {
+
+    try {
+
+        $("stopBtn").disabled = true;
+
+        await api("/api/stop", {
+            method:"POST"
+        });
+
+        setStatus(
+            "runnerStatus",
+            "Stop requested.",
+            "ok"
+        );
+
+        toast("Stop requested");
+
+        await refreshStatus();
+
+    } catch(e) {
+
+        setStatus(
+            "runnerStatus",
+            e.message,
+            "error"
+        );
+    }
+};
+
+
+// ============================================================
+// LOGS
+// ============================================================
+
+function addLogs(lines) {
+
+    if (!lines?.length) return;
+
+    const box = $("logs");
+
+    const empty = box.querySelector(".hint");
+
+    if (empty) {
+        box.innerHTML = "";
+    }
+
+    for (const line of lines) {
+
+        const div = document.createElement("div");
+
+        div.className = "logline";
+
+        div.textContent = line;
+
+        box.appendChild(div);
+    }
+
+    while (box.children.length > 500) {
+        box.removeChild(box.firstChild);
+    }
+
+    box.scrollTop = box.scrollHeight;
+}
+
+
+// ============================================================
+// TIME
+// ============================================================
+
+function fmtTime(seconds) {
+
+    seconds = Math.max(
+        0,
+        Math.floor(seconds || 0)
+    );
+
+    const h = String(
+        Math.floor(seconds/3600)
+    ).padStart(2,"0");
+
+    const m = String(
+        Math.floor(seconds%3600/60)
+    ).padStart(2,"0");
+
+    const s = String(
+        seconds%60
+    ).padStart(2,"0");
+
+    return `${h}:${m}:${s}`;
+}
+
+
+// ============================================================
+// REFRESH STATUS
+// ============================================================
+
+async function refreshStatus() {
+
+    try {
+
+        const d = await api(
+            "/api/status?since="+since
+        );
+
+        $("attempts").textContent =
+            d.counters?.attempts ?? 0;
+
+        $("joined").textContent =
+            d.counters?.joined ?? 0;
+
+        $("playing").textContent =
+            d.counters?.playing ?? 0;
+
+        $("finished").textContent =
+            d.counters?.finished ?? 0;
+
+        addLogs(d.lines);
+
+        since = d.total_lines ?? since;
+
+        $("runState").textContent =
+            "● " + String(
+                d.state || "idle"
+            ).toUpperCase();
+
+        $("uptime").textContent =
+            "Uptime: " + fmtTime(d.uptime);
+
+        isRunning = !!d.running;
+
+        $("stopBtn").disabled = !isRunning;
+
+        $("startBtn").disabled = isRunning;
+
+        if (d.last_error) {
+
+            setStatus(
+                "runnerStatus",
+                d.last_error,
+                "error"
+            );
+        }
+
+        renderAccounts(
+            d.counters?.per_account || {}
+        );
+
+    } catch(e) {
+
+        $("connection").textContent = "API ERROR";
+
+        setStatus(
+            "runnerStatus",
+            e.message,
+            "error"
+        );
+    }
+}
+
+
+// ============================================================
+// PER ACCOUNT STATS
+// ============================================================
+
+function renderAccounts(items) {
+
+    const root = $("accountStats");
+
+    const entries = Object.entries(items);
+
+    if (!entries.length) {
+
+        root.innerHTML =
+            '<div class="hint">No account activity yet.</div>';
+
+        return;
+    }
+
+    root.innerHTML = "";
+
+    for (const [name, s] of entries) {
+
+        const row = document.createElement("div");
+
+        row.className = "account";
+
+        const left = document.createElement("b");
+
+        left.textContent = name;
+
+        const right = document.createElement("span");
+
+        right.textContent =
+            `ATT ${s.attempts||0} • JOIN ${s.joined||0} • PLAY ${s.playing||0} • END ${s.finished||0}`;
+
+        row.append(left, right);
+
+        root.appendChild(row);
+    }
+}
+
+
+// ============================================================
+// POLLING
+// ============================================================
+
+function startPolling() {
+
+    if (pollTimer) {
+        clearInterval(pollTimer);
+    }
+
+    refreshStatus();
+
+    pollTimer = setInterval(
+        refreshStatus,
+        1800
+    );
+}
+
+
+function stopPolling() {
+
+    if (pollTimer) {
+        clearInterval(pollTimer);
+    }
+
+    pollTimer = null;
+}
+
+
+// ============================================================
+// REFRESH BUTTON
+// ============================================================
+
+$("refreshBtn").onclick = refreshStatus;
+
+
+// ============================================================
+// INITIALIZE
+// ============================================================
+
+checkSession();
+
+</script>
+</body>
+</html>
